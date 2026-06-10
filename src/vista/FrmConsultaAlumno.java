@@ -118,7 +118,7 @@ public class FrmConsultaAlumno extends JFrame implements ActionListener, KeyList
 
         AlumnoModel model = new AlumnoModel();
 
-        // SOLO 2 CAMPOS (cumple examen)
+        // SOLO 2 CAMPOS 
         List<Alumno> lista = model.listaAlumno(nombre, dni);
 
         DefaultTableModel dt = (DefaultTableModel) table.getModel();
