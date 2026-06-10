@@ -4,7 +4,6 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-
 /*
  * Permite crer una conexion a la BD
  * Se debe tener:
@@ -18,29 +17,26 @@ import java.sql.SQLException;
  */
 public class MySqlDBConexion {
 
-	
-	//permite el acceso los parametros del archivo properties
-
-		//Accede a las clases del mysqlconnectorXXXX.jar
-		static{
-			try {
-				Class.forName("com.mysql.cj.jdbc.Driver");
-			} catch (ClassNotFoundException e) {
-				e.printStackTrace();
-			}
+	//Accede a las clases del mysqlconnectorXXXX.jar
+	static{
+		try {
+			Class.forName("com.mysql.cj.jdbc.Driver");
+		} catch (ClassNotFoundException e) {
+			e.printStackTrace();
 		}
-		//Metodo para crear conexiones
-		public static Connection  getConexion(){
-			Connection salida = null;
-			try {
-				salida = DriverManager.getConnection(
-										"jdbc:mysql://localhost:3306/examen_t1_terrasse_kala_jose_luis?serverTimezone=America/Lima",
-										"root",
-										"mysql");
-			} catch (SQLException e) {
-				e.printStackTrace();
-			}
-			return salida;	
-		}
+	}
 	
+	//Metodo para crear conexiones
+	public static Connection getConexion(){
+		Connection salida = null;
+		try {
+			salida = DriverManager.getConnection(
+				"jdbc:mysql://localhost:3306/examen_t2_terrasse_kala_jose_luis?serverTimezone=America/Lima",
+				"root",
+				"mysql");
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return salida;	
+	}
 }
